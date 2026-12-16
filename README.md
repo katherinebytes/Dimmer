@@ -8,7 +8,7 @@ Click the half circle in the menu bar on the display you're using. Dimmer puts a
 
 Unzip the download, move Dimmer to Applications and open it. Look in the menu bar. There's no Dock icon.
 
-The universal build needs macOS 13 or later. It's ad hoc signed and hasn't been notarized by Apple. macOS may block the first launch. You can also build it locally from this repo.
+The universal build needs macOS 13 or later. It's ad hoc signed and hasn't been notarized by Apple. If macOS blocks it, read [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445). You can also build it locally from this repo.
 
 ## Controls
 
