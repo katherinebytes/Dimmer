@@ -1,0 +1,30 @@
+name: Dimmer for macOS
+on:
+  push:
+    branches: [main]
+    paths: ['Sources/**', 'scripts/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dimmer-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check both architectures
+        run: ./scripts/build.sh
+      - name: Publish the Mac app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="build-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" build/Dimmer-macOS-Universal.zip build/SHA256SUMS \
+            --title "Dimmer · ${GITHUB_SHA:0:7}" --target "$GITHUB_SHA" --latest \
+            --notes 'macOS 13 or later, Apple silicon and Intel. Ad hoc signed and unnotarized. [Install notes](https://github.com/katherinebytes/Dimmer#install)'
